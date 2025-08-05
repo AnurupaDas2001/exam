@@ -1,0 +1,54 @@
+<%- include('../../partials/header') %>
+
+<div class="container mt-4">
+
+  <!-- Flash Messages -->
+  <% if (success && success.length > 0) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= success[0] %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error[0] %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Product List</h2>
+    <a href="/admin/products/add" class="btn btn-primary">+ Add Product</a>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% products.forEach(prod => { %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img 
+            src="/uploads/<%= Array.isArray(prod.image) ? prod.image[0] : prod.image %>" 
+            class="card-img-top" 
+            alt="<%= prod.name %>" 
+            style="height: 200px; object-fit: cover;"
+          >
+          <div class="card-body">
+            <h5 class="card-title mb-1"><%= prod.name %></h5>
+            <p class="mb-0"><strong>Category:</strong> <%= prod.category?.name || 'N/A' %></p>
+            <p class="text-muted"><small><strong>Slug:</strong> <%= prod.slug %></small></p>
+          </div>
+          <div class="card-footer d-flex justify-content-between">
+            <a href="/admin/products/edit/<%= prod._id %>" class="btn btn-sm btn-outline-warning">Edit</a>
+            <a href="/admin/products/delete/<%= prod._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this product?')">Delete</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</div>
+
+<%- include('../../partials/footer') %>
+
+
